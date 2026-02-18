@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Editor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>📝 MarkDown Editor</h1>
+    <div class="toolbar">
+        <button onclick="formatText('bold')"><b>B</b></button>
+        <button onclick="formatText('italic')"><i>I</i></button>
+        <button onclick="formatText('underline')"><u>U</u></button>
+        <select onchange="changeFontSize(this.value)">
+            <option value="3">Normal</option>
+            <option value="4">Medium</option>
+            <option value="5">Large</option>
+            <option value="6">Extra Large</option>
+        </select>
+        <input type="color" onchange="formatText('foreColor', this.value)">
+        <button onclick="formatText('insertUnorderedList')">• List</button>
+        <button onclick="formatText('justifyLeft')">Left</button>
+        <button onclick="formatText('justifyCenter')">Center</button>
+        <button onclick="formatText('justifyRight')">Right</button>
+        <button onclick="clearFormat()">Clear</button>
+        <button onclick="printPDF()">Print PDF</button>
+    </div>
+    <div class="boards">
+        <div class="board">
+            <h3>Editing</h3>
+            <div id="editor" contenteditable="true" class="editor"></div>
+        </div>
+        <div class="board">
+            <h3>Preview</h3>
+            <div id="preview" class="preview"></div>
+        </div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
